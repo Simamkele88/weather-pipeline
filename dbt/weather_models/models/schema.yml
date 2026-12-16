@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: city_daily_temps
+    columns:
+      - name: city
+        data_tests:
+          - not_null
+      - name: forecast_date
+        data_tests:
+          - not_null
+      - name: max_temp_c
+        data_tests:
+          - not_null
