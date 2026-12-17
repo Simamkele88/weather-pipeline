@@ -3,6 +3,7 @@ from prefect import flow, task, get_run_logger # type: ignore
 import requests
 import psycopg
 import subprocess
+import os
 
 def retry_only_transient(task, task_run, state):
     exc = state.result(raise_on_failure=False)
@@ -17,9 +18,9 @@ def retry_db_transient(task, task_run, state):
 @task
 def dbt_build_task():
     result = subprocess.run(
-        [r"C:\Python\Beginner Practice\dbt-practice\.venv\Scripts\dbt.exe",
+        os.environ["DBT_EXE"],
          "build",
-         "--project-dir", r"C:\Python\Beginner Practice\dbt-practice\weather_models"],
+         "--project-dir", os.environ["DBT_PROJECT_DIR"],
         capture_output=True,
         text=True,
     )

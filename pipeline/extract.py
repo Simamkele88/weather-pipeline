@@ -10,7 +10,7 @@ def setup_logging():
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(message)s",
         handlers=[
-            logging.FileHandler(r"C:\Python\Beginner Practice\de-practice-py\pipeline.log"),
+            logging.FileHandler(r"pipeline.log"),
             logging.StreamHandler(),
         ],
     )
