@@ -18,12 +18,10 @@ def retry_db_transient(task, task_run, state):
 @task
 def dbt_build_task():
     result = subprocess.run(
-        os.environ["DBT_EXE"],
-         "build",
-         "--project-dir", os.environ["DBT_PROJECT_DIR"],
-        capture_output=True,
-        text=True,
-    )
+    [os.environ["DBT_EXE"], "build", "--project-dir", os.environ["DBT_PROJECT_DIR"]],
+    capture_output=True,
+    text=True,
+)
     print(result.stdout)
     if result.returncode != 0:
         raise RuntimeError("dbt build failed")
