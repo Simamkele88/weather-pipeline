@@ -4,6 +4,13 @@ import requests
 import psycopg
 import subprocess
 import os
+from pathlib import Path
+
+DBT_EXE = os.environ.get("DBT_EXE", "dbt")
+DBT_PROJECT_DIR = os.environ.get(
+    "DBT_PROJECT_DIR",
+    str(Path(__file__).resolve().parent.parent / "dbt" / "weather_models"),
+)
 
 def retry_only_transient(task, task_run, state):
     exc = state.result(raise_on_failure=False)
@@ -18,10 +25,10 @@ def retry_db_transient(task, task_run, state):
 @task
 def dbt_build_task():
     result = subprocess.run(
-    [os.environ["DBT_EXE"], "build", "--project-dir", os.environ["DBT_PROJECT_DIR"]],
-    capture_output=True,
-    text=True,
-)
+        [DBT_EXE, "build", "--project-dir", DBT_PROJECT_DIR, "--profiles-dir", DBT_PROJECT_DIR],
+        capture_output=True,
+        text=True,
+    )
     print(result.stdout)
     if result.returncode != 0:
         raise RuntimeError("dbt build failed")

@@ -21,8 +21,8 @@ logger = logging.getLogger(__name__)
 def getCities():
     """Return a list of (city_id, name, latitude, longitude) from dim_city."""
     with psycopg.connect(
-        host="localhost",
-        port=5433,
+        host=os.environ.get("DB_HOST", "localhost"),
+        port=int(os.environ.get("DB_PORT", "5433")),
         dbname="postgres",
         user="postgres",
         password=os.environ["DB_PASSWORD"],
@@ -58,8 +58,8 @@ def transform(data, city_id):
 def load(rows):
     """Upsert the rows into daily_weather."""
     with psycopg.connect(
-        host="localhost",
-        port=5433,
+        host=os.environ.get("DB_HOST", "localhost"),
+        port=int(os.environ.get("DB_PORT", "5433")),
         dbname="postgres",
         user="postgres",
         password=os.environ["DB_PASSWORD"],
